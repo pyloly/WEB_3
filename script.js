@@ -1,5 +1,5 @@
 
-const API_KEY = '';
+const API_KEY = '883ab7881abc7326e970ce60c763fc78';
 
 const API = 'https://api.themoviedb.org/3';
 const IMG = 'https://image.tmdb.org/t/p/w342';
