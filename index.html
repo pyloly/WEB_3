@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КиноГид</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="badge"><i></i>Данные из TMDB API · обновляются в реальном времени</p>
+    <h1>Найдите свой фильм на вечер</h1>
+    <p class="lead">Ищите по названию среди тысяч фильмов — рейтинг, жанр и описание подтягиваются из API.</p>
+
+    <form id="search-form" class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="query" type="text" placeholder="Название фильма, например «Интерстеллар»" autocomplete="off" aria-label="Поиск фильма">
+      <button type="button" id="clear" class="clear" aria-label="Очистить" hidden>×</button>
+      <button type="submit" class="find">Найти</button>
+    </form>
+
+    <div id="genres" class="genres">
+      <button class="on" data-g="">Все жанры</button>
+      <button data-g="28">Боевик</button>
+      <button data-g="35">Комедия</button>
+      <button data-g="18">Драма</button>
+      <button data-g="878">Фантастика</button>
+      <button data-g="27">Ужасы</button>
+      <button data-g="10749">Мелодрама</button>
+      <button data-g="53">Триллер</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="bar">
+      <div>
+        <h2 id="title">Популярные фильмы</h2>
+        <p id="meta"></p>
+      </div>
+      <div class="tools">
+        <select id="sort" aria-label="Сортировка">
+          <option value="popularity">По популярности</option>
+          <option value="rating">По рейтингу</option>
+          <option value="year">По году</option>
+        </select>
+        <div class="view">
+          <button id="v-grid" class="on" aria-label="Сетка"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+          <button id="v-list" aria-label="Список"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="more">
+      <button id="more" hidden>Показать ещё <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <p id="pages"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <div class="logo">КиноГид</div>
+      <small>Учебный проект · Movie Search App with API Integration</small>
+    </div>
+    <small>Данные о фильмах предоставлены TMDB API · © 2026</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
